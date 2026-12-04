@@ -1,4 +1,4 @@
-import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { useMemo, useState, type ChangeEvent} from "react";
 import type { EmiFormInput, TenureUnit } from "../types/emi";
 import {
   calculateEmi,
@@ -55,16 +55,18 @@ export function EmiCalculator({
     }));
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-  };
-
   const activeTenureNum = Number(form.tenure);
 
   return (
     <section className="cs-calc" aria-label="Loan EMI Calculator">
       {/* Left Panel: Form */}
-      <form className="cs-calc__form" onSubmit={handleSubmit} noValidate>
+      
+      <form
+        className="cs-calc__form"
+        onSubmit={(e) => e.preventDefault()}
+        noValidate
+       >
+
         <div>
           <h2 className="cs-calc__heading">Make room for what&apos;s next.</h2>
           <p className="cs-calc__sub">
@@ -192,9 +194,9 @@ export function EmiCalculator({
           )}
         </div>
 
-        <button type="submit" className="cs-btn-primary">
-          Calculate payment
-        </button>
+        <p className="cs-calc__helper">
+            Your estimated EMI updates automatically as you change the inputs.
+        </p>
       </form>
 
       {/* Right Panel: Dark Navy Summary */}

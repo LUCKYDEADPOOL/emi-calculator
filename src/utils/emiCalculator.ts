@@ -38,17 +38,25 @@ export function validateEmiInput(input: EmiFormInput): ValidationOutcome {
   }
 
   // 3. Validate Tenure
-  const tenureMonths =
-    input.tenureUnit === "years" ? Math.round(rawTenure * 12) : Math.round(rawTenure);
+ // 3. Validate Tenure
+const tenureMonths = input.tenureUnit === "years" ? rawTenure * 12 : rawTenure;
 
-  if (input.tenure.trim() === "" || !Number.isFinite(rawTenure) || rawTenure <= 0) {
-    errors.tenure = "Enter a valid loan tenure.";
-  } else if (tenureMonths < EMI_LIMITS.MIN_TENURE_MONTHS) {
-    errors.tenure = `Minimum tenure is ${EMI_LIMITS.MIN_TENURE_MONTHS} month.`;
-  } else if (tenureMonths > EMI_LIMITS.MAX_TENURE_MONTHS) {
-    const maxLabel = input.tenureUnit === "years" ? "30 years" : "360 months";
-    errors.tenure = `Maximum tenure is ${maxLabel}.`;
-  }
+if (input.tenure.trim() === "" || !Number.isFinite(rawTenure) || rawTenure <= 0) {
+  errors.tenure = "Enter a valid loan tenure.";
+} 
+
+else if (!Number.isInteger(tenureMonths)) {
+  errors.tenure = "Loan tenure must resolve to a whole number of months.";
+}
+
+else if (tenureMonths < EMI_LIMITS.MIN_TENURE_MONTHS) {
+  errors.tenure = `Minimum tenure is ${EMI_LIMITS.MIN_TENURE_MONTHS} month.`;
+}
+
+else if (tenureMonths > EMI_LIMITS.MAX_TENURE_MONTHS) {
+  const maxLabel = input.tenureUnit === "years" ? "30 years" : "360 months";
+  errors.tenure = `Maximum tenure is ${maxLabel}.`;
+}
 
   if (Object.keys(errors).length > 0) {
     return { isValid: false, errors, data: null };
