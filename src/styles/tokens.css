@@ -1,0 +1,36 @@
+:host,
+:root {
+  /* Brand Primary (Navy) */
+  --cs-navy-950: #0c1d38;
+  --cs-navy-900: #142f56;
+  --cs-navy-700: #1d4785;
+  --cs-navy-600: #2457a3;
+
+  /* Brand Accent (Emerald Green) */
+  --cs-green-700: #186a42;
+  --cs-green-600: #1c8550;
+  --cs-green-500: #25a163;
+  --cs-green-400: #3fb376;
+
+  /* Surfaces & Tints */
+  --cs-surface-white: #ffffff;
+  --cs-surface-blue-soft: #eef4fb;
+  --cs-surface-blue-light: #d9e5f5;
+  --cs-surface-green-soft: #ecf8f1;
+  --cs-surface-green-light: #d2efdf;
+
+  /* Text & Neutrals */
+  --cs-text-primary: #1f2937;
+  --cs-text-muted: #6b7280;
+  --cs-border-subtle: #d9e5f5;
+  --cs-error: #dc2626;
+  --cs-error-soft: #fef2f2;
+
+  /* Typography */
+  --cs-font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii & Spacing */
+  --cs-radius-md: 8px;
+  --cs-radius-lg: 14px;
+  --cs-shadow-card: 0 10px 25px -5px rgba(12, 29, 56, 0.08), 0 4px 10px -4px rgba(12, 29, 56, 0.04);
+}
