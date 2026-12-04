@@ -1,35 +1,31 @@
-# EMI Calculator
+# Credit Samadhaan – EMI Calculator
 
-A modern, responsive Loan EMI Calculator built using React, TypeScript, and Vite, with a user interface designed to align with the visual identity of Credit Samadhaan.
+A responsive Loan EMI Calculator built with React, TypeScript, and Vite, designed around Credit Samadhaan's visual identity.
 
-## Overview
-
-This project provides a simple way to calculate monthly loan repayments based on the loan amount, annual interest rate, and repayment tenure.
-
-It calculates the Equated Monthly Instalment (EMI), total interest payable, and total repayment amount.
+The project is implemented as both a React application and an embeddable Web Component, allowing it to be used independently of the original application.
 
 ## Features
 
-- **Loan Amount:** Enter the principal loan amount.
-- **Interest Rate:** Specify the annual rate of interest.
-- **Loan Tenure:** Set the repayment duration.
-- **Instant Calculations:** Calculate the monthly EMI based on the provided inputs.
-- **Total Interest:** View the total interest payable over the loan period.
-- **Total Payment:** View the overall repayment amount, including principal and interest.
-- **Input Validation:** Validate user inputs to prevent invalid calculations.
-- **Responsive UI:** Designed to provide a consistent experience across different screen sizes.
-- **Themed Interface:** Uses a centralized CSS token system inspired by Credit Samadhaan's website styling.
+- **Loan Amount:** Enter the principal amount in INR.
+- **Interest Rate:** Configure the annual interest rate.
+- **Loan Tenure:** Choose from preset repayment terms or enter a custom tenure.
+- **Instant EMI Calculation:** Calculate monthly instalments using the standard reducing-balance formula.
+- **Repayment Breakdown:** View principal, total interest, and total repayment.
+- **Input Validation:** Field-level validation with contextual error messages.
+- **Responsive Layout:** Adapts to different screen sizes.
+- **Reusable Design Tokens:** Centralized CSS variables for consistent styling.
+- **Embeddable Web Component:** Available as a custom HTML element using Shadow DOM for style isolation.
 
-## Technology Stack
+## Tech Stack
 
-- React
+- React 19
 - TypeScript
 - Vite
 - CSS3
 
-## EMI Calculation
+## Calculation Formula
 
-The calculator uses the standard reducing-balance EMI formula:
+The calculator uses the standard EMI formula:
 
 \[
 EMI = \frac{P \times r \times (1+r)^n}{(1+r)^n-1}
@@ -41,13 +37,10 @@ Where:
 - `r` = Monthly interest rate (annual rate / 12 / 100)
 - `n` = Total number of monthly instalments
 
-Total Interest:
+The calculator also derives:
 
-`Total Interest = (EMI × n) - P`
-
-Total Payment:
-
-`Total Payment = EMI × n`
+- **Total Interest:** Total repayment minus principal.
+- **Total Repayment:** Monthly EMI multiplied by the number of instalments.
 
 ## Getting Started
 
@@ -58,59 +51,82 @@ Total Payment:
 
 ### Installation
 
-Clone the repository:
-
 ```bash
 git clone https://github.com/LUCKYDEADPOOL/emi-calculator.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd emi-calculator
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Start the development server:
+### Development
 
 ```bash
 npm run dev
 ```
 
-Open the local URL provided by Vite in your browser.
-
 ### Production Build
-
-To generate a production build:
 
 ```bash
 npm run build
 ```
 
+The build generates the embeddable Web Component in the `dist/` directory.
+
+## Using the Web Component
+
+The component is registered as:
+
+`cs-emi-calculator`
+
+After loading the generated JavaScript bundle, it can be embedded directly into an HTML page:
+
+```html
+<script src="/path/to/emi-calculator.js"></script>
+
+<cs-emi-calculator
+  default-principal="500000"
+  default-rate="10.5"
+  default-tenure="36"
+  default-tenure-unit="months"
+></cs-emi-calculator>
+```
+
+### Supported Attributes
+
+| Attribute | Description |
+|---|---|
+| `default-principal` | Initial loan amount |
+| `default-rate` | Initial annual interest rate |
+| `default-tenure` | Initial loan duration |
+| `default-tenure-unit` | `months` or `years` |
+
+The component uses Shadow DOM to isolate its styling from the host application.
+
 ## Project Structure
 
 ```text
-emi-calculator/
-├── public/
-├── src/
-├── index.html
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-└── vite.config.ts
+src/
+├── components/
+│   ├── EmiCalculator.tsx
+│   └── EmiCalculator.css
+├── styles/
+│   └── tokens.css
+├── types/
+│   └── emi.ts
+├── utils/
+│   └── emiCalculator.ts
+├── App.tsx
+├── main.tsx
+└── web-component.tsx
 ```
 
 ## Design Approach
 
-The interface follows a consistent visual theme inspired by Credit Samadhaan. A centralized CSS token system is used to maintain reusable design values and ensure consistency across the interface.
+The interface was developed with Credit Samadhaan's existing visual identity in mind.
+
+Chrome DevTools was used to inspect the website's styling. These observations were then organized into a centralized CSS token system to maintain consistent colors, typography, surfaces, and other design properties.
 
 ## Author
 
 Developed as a sample task for Credit Samadhaan.
 
-GitHub Repository: https://github.com/LUCKYDEADPOOL/emi-calculator
+**Repository:** https://github.com/LUCKYDEADPOOL/emi-calculator
