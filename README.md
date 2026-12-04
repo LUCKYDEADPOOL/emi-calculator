@@ -1,75 +1,126 @@
-# React + TypeScript + Vite
+# Credit Samadhaan – EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Loan EMI Calculator built with React, TypeScript, and Vite, designed around Credit Samadhaan's visual identity.
 
-Currently, two official plugins are available:
+The project is implemented as both a React application and an embeddable Web Component, allowing it to be used independently of the original application.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Loan Amount:** Enter the principal amount in INR.
+- **Interest Rate:** Configure the annual interest rate.
+- **Loan Tenure:** Choose from preset repayment terms or enter a custom tenure.
+- **Instant EMI Calculation:** Calculate monthly instalments using the standard reducing-balance formula.
+- **Repayment Breakdown:** View principal, total interest, and total repayment.
+- **Input Validation:** Field-level validation with contextual error messages.
+- **Responsive Layout:** Adapts to different screen sizes.
+- **Reusable Design Tokens:** Centralized CSS variables for consistent styling.
+- **Embeddable Web Component:** Available as a custom HTML element using Shadow DOM for style isolation.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- TypeScript
+- Vite
+- CSS3
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Calculation Formula
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The calculator uses the standard EMI formula:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+\[
+EMI = \frac{P \times r \times (1+r)^n}{(1+r)^n-1}
+\]
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Where:
 
+- `P` = Principal loan amount
+- `r` = Monthly interest rate (annual rate / 12 / 100)
+- `n` = Total number of monthly instalments
+
+The calculator also derives:
+
+- **Total Interest:** Total repayment minus principal.
+- **Total Repayment:** Monthly EMI multiplied by the number of instalments.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/LUCKYDEADPOOL/emi-calculator.git
+cd emi-calculator
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+### Production Build
+
+```bash
+npm run build
+```
+
+The build generates the embeddable Web Component in the `dist/` directory.
+
+## Using the Web Component
+
+The component is registered as:
+
+`cs-emi-calculator`
+
+After loading the generated JavaScript bundle, it can be embedded directly into an HTML page:
+
+```html
+<script src="/path/to/emi-calculator.js"></script>
+
+<cs-emi-calculator
+  default-principal="500000"
+  default-rate="10.5"
+  default-tenure="36"
+  default-tenure-unit="months"
+></cs-emi-calculator>
+```
+
+### Supported Attributes
+
+| Attribute | Description |
+|---|---|
+| `default-principal` | Initial loan amount |
+| `default-rate` | Initial annual interest rate |
+| `default-tenure` | Initial loan duration |
+| `default-tenure-unit` | `months` or `years` |
+
+The component uses Shadow DOM to isolate its styling from the host application.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── EmiCalculator.tsx
+│   └── EmiCalculator.css
+├── styles/
+│   └── tokens.css
+├── types/
+│   └── emi.ts
+├── utils/
+│   └── emiCalculator.ts
+├── App.tsx
+├── main.tsx
+└── web-component.tsx
+```
+
+## Design Approach
+
+The interface was developed with Credit Samadhaan's existing visual identity in mind.
+
+Chrome DevTools was used to inspect the website's styling. These observations were then organized into a centralized CSS token system to maintain consistent colors, typography, surfaces, and other design properties.
