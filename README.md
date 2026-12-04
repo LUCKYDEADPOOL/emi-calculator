@@ -124,9 +124,3 @@ src/
 The interface was developed with Credit Samadhaan's existing visual identity in mind.
 
 Chrome DevTools was used to inspect the website's styling. These observations were then organized into a centralized CSS token system to maintain consistent colors, typography, surfaces, and other design properties.
-
-## Author
-
-Developed as a sample task for Credit Samadhaan.
-
-**Repository:** https://github.com/LUCKYDEADPOOL/emi-calculator
